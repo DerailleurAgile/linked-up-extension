@@ -3,25 +3,39 @@
   "name": "LinkedUP",
   "version": "0.1.0",
   "description": "Enhance your LinkedIn experience with custom features",
-  "permissions": [],
+  "permissions": [
+    "storage"
+  ],
   "host_permissions": [
-    "https://www.linkedin.com/*"
+    "https://*.linkedin.com/*"
   ],
   "content_scripts": [
     {
       "matches": [
-        "https://www.linkedin.com/*"
+        "https://www.linkedin.com/*",
+        "https://*.linkedin.com/*"
       ],
       "js": [
-        "content.js"
+        "content/00-utils.js",
+        "content/10-darkmode.js",
+        "content/20-menu-ui.js",
+        "content/30-menu-actions.js",
+        "content/40-navigation.js",
+        "content/50-main.js",
+        "content/60-sidebar-toggle.js"
       ],
       "run_at": "document_idle"
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": ["icons/*.png"],
-      "matches": ["https://www.linkedin.com/*"]
+      "resources": [
+        "icons/*.png"
+      ],
+      "matches": [
+        "https://www.linkedin.com/*",
+        "https://*.linkedin.com/*"
+      ]
     }
   ],
   "icons": {
