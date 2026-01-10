@@ -18,29 +18,43 @@ function createMenuItem(action, emoji, title, description, darkMode) {
   `;
 }
 
-function createDarkModeToggle(darkMode) {
+function createToggleItem(action, emoji, title, description, isEnabled, darkMode) {
   const bgColor = darkMode ? '#2d2d2d' : 'white';
   const textColor = darkMode ? '#e4e4e4' : '#000';
   const descColor = darkMode ? '#b0b0b0' : '#666';
 
   return `
-    <button class="linkedup-menu-item" data-action="dark-mode" style="width:100%;padding:12px 16px;border:none;background:${bgColor};text-align:left;cursor:pointer;font-size:14px;color:${textColor};display:flex;align-items:center;justify-content:space-between;">
+    <button class="linkedup-menu-item" data-action="${action}" style="width:100%;padding:12px 16px;border:none;background:${bgColor};text-align:left;cursor:pointer;font-size:14px;color:${textColor};display:flex;align-items:center;justify-content:space-between;">
       <div style="display:flex;align-items:center;gap:12px;">
-        <span style="font-size:18px;">🌙</span>
+        <span style="font-size:18px;">${emoji}</span>
         <div>
-          <div style="font-weight:500;">Dark Mode</div>
-          <div style="font-size:12px;color:${descColor};">Toggle dark theme</div>
+          <div style="font-weight:500;">${title}</div>
+          <div style="font-size:12px;color:${descColor};">${description}</div>
         </div>
       </div>
-      <div style="width:44px;height:24px;background:${darkMode ? '#0a66c2' : '#ccc'};border-radius:12px;position:relative;transition:background 0.3s;">
-        <div style="width:20px;height:20px;background:white;border-radius:50%;position:absolute;top:2px;left:${darkMode ? '22px' : '2px'};transition:left 0.3s;"></div>
+      <div style="width:44px;height:24px;background:${isEnabled ? '#0a66c2' : '#ccc'};border-radius:12px;position:relative;transition:background 0.3s;">
+        <div style="width:20px;height:20px;background:white;border-radius:50%;position:absolute;top:2px;left:${isEnabled ? '22px' : '2px'};transition:left 0.3s;"></div>
       </div>
     </button>
   `;
 }
 
+function createDarkModeToggle(darkMode) {
+  return createToggleItem('dark-mode', '🌙', 'Dark Mode', 'Toggle dark theme', darkMode, darkMode);
+}
+
+function createPromotedToggle(hidePromoted, darkMode) {
+  return createToggleItem('toggle-promoted', '🛡️', 'Hide Promoted Posts', 'Remove ads from feed', hidePromoted, darkMode);
+}
+
 function createDropdownMenu(onNeedsRefresh) {
   const darkMode = isOfficialDarkMode();
+  
+  // Get current promoted posts state
+  let hidePromoted = false;
+  if (typeof window.getPromotedHideState === 'function') {
+    hidePromoted = window.getPromotedHideState();
+  }
 
   const dropdown = document.createElement('div');
   dropdown.id = 'linkedup-dropdown';
@@ -57,9 +71,10 @@ function createDropdownMenu(onNeedsRefresh) {
     </div>
     <div style="padding:8px 0;">
       ${createDarkModeToggle(darkMode)}
+      ${createPromotedToggle(hidePromoted, darkMode)}
       ${createMenuItem('saved-posts', '📌', 'Saved Posts', 'Quick access to your saved content', darkMode)}
       ${createMenuItem('text-formatter', '✨', 'Text Formatter', 'Unicode text formatting', darkMode)}
-      ${createMenuItem('toggle-sidebar', '⬅️➡️', 'Toggle Left Navbar', 'Collapse or expand left nav', darkMode)}
+      ${createMenuItem('toggle-sidebar', '⬅️', 'Toggle Navbars', 'Collapse both nav bars', darkMode)}
       ${createMenuItem('settings', '⚙️', 'Settings', 'Configure LinkedUP', darkMode)}
     </div>
   `;

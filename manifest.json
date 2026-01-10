@@ -20,9 +20,10 @@
         "content/10-darkmode.js",
         "content/20-menu-ui.js",
         "content/30-menu-actions.js",
-        "content/40-navigation.js",
-        "content/50-main.js",
-        "content/60-sidebar-toggle.js"
+        "content/40-navigation.js",        
+        "content/60-sidebar-toggle.js",
+        "content/70-feed-cleaner.js",
+        "content/50-main.js"
       ],
       "run_at": "document_idle"
     }

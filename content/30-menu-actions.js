@@ -21,5 +21,8 @@ function handleMenuAction(action, onNeedsRefresh) {
     case 'toggle-sidebar':
       window.toggleSidebar();
       break;
+    case 'toggle-promoted':
+      window.togglePromotedHide();
+      break;
   }
 }
